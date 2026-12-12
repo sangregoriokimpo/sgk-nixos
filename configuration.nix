@@ -301,6 +301,7 @@ in
 
     # --- Terminals ---
     ghostty
+    just
   ];
 
   programs.starship = {
