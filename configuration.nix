@@ -227,6 +227,7 @@ in
 
     # --- General Development ---
     git
+    git-lfs
     jq
     gh
     gcc
