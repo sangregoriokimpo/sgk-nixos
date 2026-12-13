@@ -295,7 +295,6 @@ in
     unstable.fetch
     nerd-fonts.jetbrains-mono
     warp-terminal
-    waveterm
     htop
     btop-cuda
     nvtopPackages.nvidia   # GPU monitor

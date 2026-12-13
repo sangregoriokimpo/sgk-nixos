@@ -2,7 +2,7 @@
   description = "sgk NixOS configuration";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
@@ -62,48 +62,6 @@
     }@inputs:
     let
       system = "x86_64-linux";
-
-      pkgsUnstable = import nixpkgs-unstable {
-        inherit system;
-        config.allowUnfree = true;
-      };
-
-      # Take the core COSMIC desktop packages from unstable
-      cosmicFromUnstable =
-        final: prev:
-        (nixpkgs.lib.genAttrs [
-          "cosmic-applets"
-          "cosmic-bg"
-          "cosmic-comp"
-          "cosmic-edit"
-          "cosmic-files"
-          "cosmic-greeter"
-          "cosmic-icons"
-          "cosmic-idle"
-          "cosmic-initial-setup"
-          "cosmic-launcher"
-          "cosmic-notifications"
-          "cosmic-osd"
-          "cosmic-panel"
-          "cosmic-player"
-          "cosmic-randr"
-          "cosmic-screenshot"
-          "cosmic-session"
-          "cosmic-settings"
-          "cosmic-settings-daemon"
-          "cosmic-store"
-          "cosmic-term"
-          "cosmic-wallpapers"
-          "cosmic-workspaces-epoch"
-          "xdg-desktop-portal-cosmic"
-          "libcosmicAppHook"
-        ] (name: pkgsUnstable.${name}))
-        // {
-          # Renamed in unstable; keep both names so the stable module
-          # works regardless of which one it references.
-          cosmic-app-library = pkgsUnstable.cosmic-app-library;
-          cosmic-applibrary = pkgsUnstable.cosmic-app-library;
-        };
     in
     {
       nixosConfigurations.amakusa = nixpkgs.lib.nixosSystem {
@@ -122,23 +80,8 @@
 
             nixpkgs.overlays = [
               nix-ros-overlay.overlays.default
-              cosmicFromUnstable
             ];
           }
-
-          # OPTIONAL: only uncomment if the build/session breaks from a
-          # stable-module vs unstable-package mismatch. Verify these paths
-          # exist in your unstable checkout first.
-          # {
-          #   disabledModules = [
-          #     "services/desktop-managers/cosmic.nix"
-          #     "services/display-managers/cosmic-greeter.nix"
-          #   ];
-          #   imports = [
-          #     "${nixpkgs-unstable}/nixos/modules/services/desktop-managers/cosmic.nix"
-          #     "${nixpkgs-unstable}/nixos/modules/services/display-managers/cosmic-greeter.nix"
-          #   ];
-          # }
 
           ./configuration.nix
         ];
