@@ -66,25 +66,18 @@ in
     "${inputs.nixos-hardware}/framework/16-inch/amd-ai-300-series/nvidia"
   ];
 
-  # Bootloader.
   boot.loader.grub = {
     enable = true;
     efiSupport = true;
     device = "nodev";
     useOSProber = false;
 
-    # Minecraft-style two-menu GRUB theme (double-minegrub-menu).
-    # After the first rebuild, activate it once with:
-    #   nix-shell -p grub2 --run "sudo grub-editenv /boot/grub/grubenv set config_file=mainmenu.cfg"
-    # To disable: same command with "unset config_file".
+    # make GRUB itself render at the panel's native resolution (EFI)
+    gfxmodeEfi = "2560x1600";
+
     double-minegrub-menu = {
       enable = true;
-      # main_menu_background = "random";
-      # splash_text = "random";
-      # world_selection_background_scaled = "1920x1080";
-      # world_selection_custom_icons = [
-      #   { name = "Windows"; lineTop = "Windows"; lineBottom = "Boot Manager"; imgName = "windows"; }
-      # ];
+      world_selection_background_scaled = "2560x1600";
     };
   };
   boot.loader.efi.canTouchEfiVariables = true;
