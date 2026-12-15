@@ -47,6 +47,12 @@
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Minecraft-style two-menu GRUB theme
+    double-minegrub-menu = {
+      url = "github:Lxtharia/double-minegrub-menu/main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -58,6 +64,7 @@
       nix-ros-overlay,
       antigravity-nix,
       gazebros2nix,
+      double-minegrub-menu,
       ...
     }@inputs:
     let
@@ -82,6 +89,8 @@
               nix-ros-overlay.overlays.default
             ];
           }
+
+          double-minegrub-menu.nixosModules.default
 
           ./configuration.nix
         ];

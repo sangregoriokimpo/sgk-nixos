@@ -21,6 +21,28 @@
         "type": "github"
       }
     },
+    "double-minegrub-menu": {
+      "inputs": {
+        "minegrub-world-sel-theme": "minegrub-world-sel-theme",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792576281,
+        "narHash": "sha256-+dLVea5JZw2CgvZEXxXJ1YxIg4uj0s4C1VvFsiXBBE4=",
+        "owner": "Lxtharia",
+        "repo": "double-minegrub-menu",
+        "rev": "2795a5b402906d05bd2422090de6c5801945fdf6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Lxtharia",
+        "ref": "main",
+        "repo": "double-minegrub-menu",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -375,6 +397,27 @@
         "type": "github"
       }
     },
+    "minegrub-world-sel-theme": {
+      "inputs": {
+        "nixpkgs": [
+          "double-minegrub-menu",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1791992412,
+        "narHash": "sha256-GvRczS1ZaawnZTkR3XvFQj/wxJo6RJ5NdHc2+F6RI90=",
+        "owner": "Lxtharia",
+        "repo": "minegrub-world-sel-theme",
+        "rev": "87d3e5185b85f5f3585f191bae3a6234448c3f94",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Lxtharia",
+        "repo": "minegrub-world-sel-theme",
+        "type": "github"
+      }
+    },
     "nix-ros-overlay": {
       "inputs": {
         "flake-utils": "flake-utils_2",
@@ -584,6 +627,7 @@
     "root": {
       "inputs": {
         "antigravity-nix": "antigravity-nix",
+        "double-minegrub-menu": "double-minegrub-menu",
         "gazebros2nix": "gazebros2nix",
         "kwin-effects-better-blur-dx": "kwin-effects-better-blur-dx",
         "kwin-effects-glass": "kwin-effects-glass",

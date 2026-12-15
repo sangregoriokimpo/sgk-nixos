@@ -72,6 +72,20 @@ in
     efiSupport = true;
     device = "nodev";
     useOSProber = false;
+
+    # Minecraft-style two-menu GRUB theme (double-minegrub-menu).
+    # After the first rebuild, activate it once with:
+    #   nix-shell -p grub2 --run "sudo grub-editenv /boot/grub/grubenv set config_file=mainmenu.cfg"
+    # To disable: same command with "unset config_file".
+    double-minegrub-menu = {
+      enable = true;
+      # main_menu_background = "random";
+      # splash_text = "random";
+      # world_selection_background_scaled = "1920x1080";
+      # world_selection_custom_icons = [
+      #   { name = "Windows"; lineTop = "Windows"; lineBottom = "Boot Manager"; imgName = "windows"; }
+      # ];
+    };
   };
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.grub.extraEntries = ''
@@ -192,6 +206,24 @@ in
     "flakes"
   ];
 
+  # --- Screen recording ---
+  # OBS Studio (module also handles the v4l2loopback virtual camera).
+  programs.obs-studio = {
+    enable = true;
+    enableVirtualCamera = true;
+    plugins = with pkgs.obs-studio-plugins; [
+      wlrobs                    # wlroots/Hyprland screen capture
+      obs-pipewire-audio-capture
+      obs-vkcapture             # Vulkan/OpenGL game capture
+      obs-backgroundremoval
+      obs-move-transition
+    ];
+  };
+
+  # GPU Screen Recorder (NVENC/VAAPI, low-overhead; module sets up the
+  # capability wrapper needed for KMS capture).
+  programs.gpu-screen-recorder.enable = true;
+
   # List packages installed in system profile.
   environment.systemPackages = with pkgs; [
     # --- KDE Extras ---
@@ -224,6 +256,16 @@ in
     dunst
     hyprpaper
     wl-clipboard
+
+    # --- Screen Recorders & Capture ---
+    gpu-screen-recorder-gtk   # GUI for gpu-screen-recorder
+    kooha                     # simple GNOME-style Wayland recorder
+    wf-recorder               # CLI recorder for wlroots (Hyprland)
+    vokoscreen-ng             # full-featured recorder
+    simplescreenrecorder      # X11/XWayland recorder
+    slurp                     # region selection (pairs with wf-recorder)
+    grim                      # screenshots on wlroots
+    ffmpeg                    # post-processing / conversion
 
     # --- General Development ---
     git
@@ -315,7 +357,7 @@ in
         disabled = false;
         style = "bold #7EBAE4";
         format = "[$symbol]($style) ";
-        symbols.NixOS = builtins.fromJSON ''"\uf313"'';
+        symbols.NixOS = builtins.fromJSON ''""'';
       };
 
       username = {
@@ -372,7 +414,7 @@ in
     enable = true;
     enable32Bit = true;
   };
-  
+
   virtualisation.docker.enable = true;
   hardware.nvidia-container-toolkit.enable = true;
   services.lact.enable = true;
