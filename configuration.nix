@@ -230,6 +230,23 @@ in
   # Install firefox.
   programs.firefox.enable = true;
 
+  systemd.user.services.rclone-gdrive = {
+    description = "Mount Google Drive with Rclone";
+    environment.PATH = lib.mkForce "/run/wrappers/bin:${pkgs.coreutils}/bin";
+    wantedBy = [ "default.target" ];
+    unitConfig = {
+      ConditionUser = "sgk";
+      ConditionPathExists = "%h/.config/rclone/rclone.conf";
+    };
+    serviceConfig = {
+      Type = "notify";
+      ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p %h/Cloud/GoogleDrive";
+      ExecStart = "${pkgs.rclone}/bin/rclone mount gdrive: %h/Cloud/GoogleDrive --vfs-cache-mode full --vfs-cache-max-size 10G --dir-cache-time 5m";
+      Restart = "on-failure";
+      RestartSec = "15s";
+    };
+  };
+
   programs.evolution = {
     enable = true;
     plugins = [ pkgs.evolution-ews ];
