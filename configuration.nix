@@ -17,6 +17,20 @@ let
     config.allowUnfree = true;
   };
 
+  # Use Anthropic's signed stable release until the flake catches up.
+  claudeDesktop = let
+    app = inputs.claude-desktop.packages.${system}.default;
+    version = "19.28495.1";
+  in if lib.versionOlder app.version version then app.override {
+    sources = {
+      inherit version;
+      sources.x86_64-linux = {
+        url = "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_${version}_amd64.deb";
+        hash = "sha256-7gNp7lCd9oaaYYHqPPJdCBWo+4AomatZUbJi5Gj1sBE=";
+      };
+    };
+  } else app;
+
   yapcap = pkgs.stdenv.mkDerivation rec {
     pname = "yapcap";
     version = "0.6.0";
@@ -330,7 +344,7 @@ in
 
     # --- AI / Robotics Dev ---
     inputs.codex-desktop.packages.${system}.default
-    inputs.claude-desktop.packages.${system}.default
+    claudeDesktop
     unstable.grok-build
     inputs.opencode-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.lmstudio-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
