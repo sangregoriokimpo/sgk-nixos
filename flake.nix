@@ -49,6 +49,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    kimi-code = {
+      url = "github:noosxe/kimi-code";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     opencode-nix = {
       url = "github:dan-online/opencode-nix";
       inputs.nixpkgs.follows = "nixpkgs";

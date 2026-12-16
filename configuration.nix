@@ -373,6 +373,14 @@ in
     # --- AI / Robotics Dev ---
     inputs.codex-desktop.packages.${system}.default
     claudeDesktop
+    inputs.kimi-code.packages.${system}.default
+    (makeDesktopItem {
+      name = "kimi-chat";
+      desktopName = "Kimi";
+      exec = "${lib.getExe google-chrome} --app=https://www.kimi.com/";
+      icon = "google-chrome";
+      categories = [ "Network" ];
+    })
     unstable.grok-build
     inputs.opencode-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.lmstudio-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
