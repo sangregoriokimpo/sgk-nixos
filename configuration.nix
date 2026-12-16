@@ -230,6 +230,11 @@ in
   # Install firefox.
   programs.firefox.enable = true;
 
+  programs.evolution = {
+    enable = true;
+    plugins = [ pkgs.evolution-ews ];
+  };
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
   nix.settings.experimental-features = [
@@ -362,6 +367,11 @@ in
 
     # Google Antigravity
     inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
+
+    # --- Cloud storage and email ---
+    rclone
+    rclone-browser
+    thunderbird
 
     # --- Misc ---
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
