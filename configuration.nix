@@ -347,6 +347,12 @@ in
     spotify
     vinegar
 
+    # --- YouTube & Music ---
+    freetube
+    pear-desktop
+    ytmdesktop
+    kdePackages.plasmatube
+
     # --- AI / Robotics Dev ---
     inputs.codex-desktop.packages.${system}.default
     claudeDesktop
