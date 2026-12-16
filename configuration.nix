@@ -17,6 +17,27 @@ let
     config.allowUnfree = true;
   };
 
+  yapcap = pkgs.stdenv.mkDerivation rec {
+    pname = "yapcap";
+    version = "0.6.0";
+    src = pkgs.fetchurl {
+      url = "https://github.com/TopiCsarno/yapcap/releases/download/v${version}/yapcap-${version}-x86_64-linux.tar.gz";
+      hash = "sha256-+yUD0y+eGshR/AS3zAd757CkX9+BiFsjXahZevSJQtc=";
+    };
+    nativeBuildInputs = [ pkgs.autoPatchelfHook ];
+    buildInputs = with pkgs; [ openssl libxkbcommon stdenv.cc.cc.lib ];
+    runtimeDependencies = with pkgs; [ wayland libGL vulkan-loader ];
+    installPhase = ''
+      runHook preInstall
+      id=io.github.TopiCsarno.YapCap
+      install -Dm755 yapcap "$out/bin/yapcap"
+      install -Dm644 resources/app.desktop "$out/share/applications/$id.desktop"
+      install -Dm644 resources/icon.svg "$out/share/icons/hicolor/scalable/apps/$id.svg"
+      runHook postInstall
+    '';
+    meta.platforms = [ "x86_64-linux" ];
+  };
+
   # One merged ROS 2 Jazzy environment (instead of listing ros-core from
   # two distros, which collide in a single profile).
   rosJazzy = pkgs.rosPackages.jazzy.buildEnv {
@@ -230,6 +251,7 @@ in
 
     # --- COSMIC applets & extras (from unstable) ---
     unstable.cosmic-ext-applet-caffeine
+    yapcap
     unstable.cosmic-ext-applet-external-monitor-brightness
     unstable.cosmic-ext-applet-mare-player
     unstable.cosmic-ext-applet-minimon
