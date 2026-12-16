@@ -11,8 +11,11 @@
 }:
 
 let
-  unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
   system = pkgs.stdenv.hostPlatform.system;
+  unstable = import inputs.nixpkgs-unstable {
+    inherit system;
+    config.allowUnfree = true;
+  };
 
   # One merged ROS 2 Jazzy environment (instead of listing ros-core from
   # two distros, which collide in a single profile).
@@ -273,8 +276,6 @@ in
     nodejs_22
     docker-compose
     gnupg
-    code-cursor
-    grok-cli
 
     # --- ROS Tools & Packages ---
     colcon
@@ -288,6 +289,7 @@ in
     libGL
 
     # --- VSCode & Editors ---
+    inputs.code-cursor-nix.packages.${pkgs.stdenv.hostPlatform.system}.cursor
     vscode
     vim
 
@@ -305,6 +307,7 @@ in
     vinegar
 
     # --- AI / Robotics Dev ---
+    unstable.grok-build
     inputs.opencode-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.lmstudio-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
     ollama-cuda
@@ -318,7 +321,6 @@ in
     cudaPackages.cuda_sanitizer_api  # compute-sanitizer for memory errors
     cudaPackages.libcudss            # sparse direct solvers
     cudaPackages.libcusparse_lt        # sparse matmul, needed by some PyTorch builds
-
 
     # Google Antigravity
     inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.default

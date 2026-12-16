@@ -17,6 +17,12 @@
     # (incl. patched freeimage) and breaks if forced onto ours.
     gazebros2nix.url = "github:Gepetto/gazebros2nix";
 
+    # Cursor Flake (auto-updated)
+    code-cursor-nix = {
+      url = "github:jacopone/code-cursor-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Antigravity Flake
     antigravity-nix = {
       url = "github:jacopone/antigravity-nix";
@@ -62,6 +68,7 @@
       nixpkgs-unstable,
       nixos-hardware,
       nix-ros-overlay,
+      code-cursor-nix,
       antigravity-nix,
       gazebros2nix,
       double-minegrub-menu,
