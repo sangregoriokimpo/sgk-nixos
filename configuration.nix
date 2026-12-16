@@ -273,6 +273,8 @@ in
     nodejs_22
     docker-compose
     gnupg
+    code-cursor
+    grok-cli
 
     # --- ROS Tools & Packages ---
     colcon
