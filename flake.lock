@@ -21,6 +21,26 @@
         "type": "github"
       }
     },
+    "claude-desktop": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797241733,
+        "narHash": "sha256-sJea/9jBL39vsNYIdQ76z442cQ7YJ+86dPUG9Amag4M=",
+        "owner": "danielbodart",
+        "repo": "claude-desktop",
+        "rev": "141e507978ad75f12a30148137c5a504cf01f2a8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "danielbodart",
+        "repo": "claude-desktop",
+        "type": "github"
+      }
+    },
     "code-cursor-nix": {
       "inputs": {
         "flake-utils": "flake-utils_2",
@@ -39,6 +59,27 @@
       "original": {
         "owner": "jacopone",
         "repo": "code-cursor-nix",
+        "type": "github"
+      }
+    },
+    "codex-desktop": {
+      "inputs": {
+        "flake-utils": "flake-utils_3",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797384520,
+        "narHash": "sha256-xxkHL2vqLSBQdLWOcmTj7nMwz3RHbDJcy5nHUDz6eGw=",
+        "owner": "ilysenko",
+        "repo": "codex-desktop-linux",
+        "rev": "2d4c667936513cfd9a26fc305fb022d9729cb293",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ilysenko",
+        "repo": "codex-desktop-linux",
         "type": "github"
       }
     },
@@ -190,7 +231,7 @@
     },
     "flake-utils_4": {
       "inputs": {
-        "systems": "systems_6"
+        "systems": "systems_4"
       },
       "locked": {
         "lastModified": 1731533236,
@@ -209,6 +250,24 @@
     "flake-utils_5": {
       "inputs": {
         "systems": "systems_7"
+      },
+      "locked": {
+        "lastModified": 1731533236,
+        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "flake-utils_6": {
+      "inputs": {
+        "systems": "systems_8"
       },
       "locked": {
         "lastModified": 1731533236,
@@ -459,7 +518,7 @@
     },
     "nix-ros-overlay": {
       "inputs": {
-        "flake-utils": "flake-utils_3",
+        "flake-utils": "flake-utils_4",
         "nixpkgs": "nixpkgs",
         "rosdistro": "rosdistro"
       },
@@ -480,7 +539,7 @@
     },
     "nix-ros-overlay_2": {
       "inputs": {
-        "flake-utils": "flake-utils_4",
+        "flake-utils": "flake-utils_5",
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -644,7 +703,7 @@
     },
     "opencode-nix": {
       "inputs": {
-        "flake-utils": "flake-utils_5",
+        "flake-utils": "flake-utils_6",
         "nixpkgs": [
           "nixpkgs"
         ]
@@ -666,7 +725,9 @@
     "root": {
       "inputs": {
         "antigravity-nix": "antigravity-nix",
+        "claude-desktop": "claude-desktop",
         "code-cursor-nix": "code-cursor-nix",
+        "codex-desktop": "codex-desktop",
         "double-minegrub-menu": "double-minegrub-menu",
         "gazebros2nix": "gazebros2nix",
         "kwin-effects-better-blur-dx": "kwin-effects-better-blur-dx",
@@ -844,6 +905,21 @@
         "type": "github"
       }
     },
+    "systems_8": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
     "treefmt-nix": {
       "inputs": {
         "nixpkgs": [
@@ -868,7 +944,7 @@
     },
     "utils": {
       "inputs": {
-        "systems": "systems_4"
+        "systems": "systems_5"
       },
       "locked": {
         "lastModified": 1726560853,
@@ -886,7 +962,7 @@
     },
     "utils_2": {
       "inputs": {
-        "systems": "systems_5"
+        "systems": "systems_6"
       },
       "locked": {
         "lastModified": 1731533236,

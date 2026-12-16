@@ -307,6 +307,8 @@ in
     vinegar
 
     # --- AI / Robotics Dev ---
+    inputs.codex-desktop.packages.${system}.default
+    inputs.claude-desktop.packages.${system}.default
     unstable.grok-build
     inputs.opencode-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.lmstudio-nix.packages.${pkgs.stdenv.hostPlatform.system}.default

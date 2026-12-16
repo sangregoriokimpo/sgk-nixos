@@ -39,6 +39,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    codex-desktop = {
+      url = "github:ilysenko/codex-desktop-linux";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    claude-desktop = {
+      url = "github:danielbodart/claude-desktop";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     opencode-nix = {
       url = "github:dan-online/opencode-nix";
       inputs.nixpkgs.follows = "nixpkgs";
